@@ -14,6 +14,8 @@ export const SelectOptions = ({ optionsRef, showOptions, onClick, onMouseEnter, 
                     role="option"
                     id={id ? `${id}-option-${index}` : undefined}
                     aria-selected={option === selectedLabel}
+                    // Keep focus on the combobox: otherwise its blur validation runs before the click lands.
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={onClick}
                     className={classNames("option", {
                         "focus": selectedOption === index, 

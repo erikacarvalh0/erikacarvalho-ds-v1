@@ -45,6 +45,21 @@ function choose(container, label) {
     act(() => option.click());
 }
 
+// Mirrors a real pointer selection: mousedown moves focus off the combobox unless it is prevented.
+function chooseWithPointer(container, label) {
+    const field = combobox(container);
+    act(() => { field.focus(); field.click(); });
+    const option = [...container.querySelectorAll('[role="option"]')].find(item => item.textContent === label);
+    assert.ok(option, `option ${label} should be listed`);
+    act(() => {
+        const keepsFocus = !option.dispatchEvent(new dom.window.MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+        if (!keepsFocus) field.blur();
+    });
+    const current = [...container.querySelectorAll('[role="option"]')].find(item => item.textContent === label);
+    assert.ok(current, `option ${label} should still be listed after mousedown`);
+    act(() => current.click());
+}
+
 const tests = [];
 const test = (name, run) => tests.push({ name, run });
 
@@ -97,6 +112,25 @@ test('blocks native submission while a required field is empty', () => {
     assert.equal(form(view.container).checkValidity(), false);
     choose(view.container, 'Pix');
     assert.equal(form(view.container).checkValidity(), true);
+    view.unmount();
+});
+
+test('lets a pointer pick an option in an empty required field', () => {
+    const view = mount(h('form', null, h(Select, { name: 'method', options: methods, isRequired: true, placeholder: 'Escolha' })));
+    chooseWithPointer(view.container, 'Crédito');
+    assert.equal(combobox(view.container).value, 'Crédito');
+    assert.equal(formValue(view.container, 'method'), 'CREDIT');
+    view.unmount();
+});
+
+test('lists options again after leaving a required field empty', () => {
+    const view = mount(h('form', null, h(Select, { name: 'method', options: methods, isRequired: true })));
+    const field = combobox(view.container);
+    act(() => { field.focus(); field.blur(); });
+    assert.equal(field.getAttribute('aria-invalid'), 'true');
+    act(() => field.click());
+    const labels = [...view.container.querySelectorAll('[role="option"]')].map(item => item.textContent);
+    assert.deepEqual(labels, ['Pix', 'Crédito', 'Débito']);
     view.unmount();
 });
 

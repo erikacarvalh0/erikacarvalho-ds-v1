@@ -169,6 +169,8 @@ export const useSelect = (fieldError: boolean, options: string[], initialLabel =
 
     const handleShowOptions = () => { 
         if (isDisabled) return
+        // A "required" blur error must not hide the options the user needs to fix it.
+        if (!value.trim()) setHasError(fieldError)
         setShowOptions(true)
     }
 
