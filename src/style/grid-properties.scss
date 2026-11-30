@@ -1,0 +1,11 @@
+// Runtime custom properties for the design grid (emits CSS).
+@import "./designGrid.scss";
+
+body {
+    --gridSizeDefault: #{$defaultGridSize};
+    --gridSizeSmall: calc(#{$defaultGridSize} / 2);
+
+    @for $size from 1 through 10 {
+        --gridSize#{$size}x: calc(#{$defaultGridSize} * #{$size});
+    }
+}
