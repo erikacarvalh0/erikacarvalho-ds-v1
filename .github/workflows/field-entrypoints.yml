@@ -12,3 +12,5 @@ jobs:
       - run: npm run prepack
       - run: node --input-type=module -e "import {Input} from './lib/Input.mjs';import {Select} from './lib/Select.mjs';if(typeof Input!=='function'||typeof Select!=='function')throw Error('Missing export')"
       - run: node -e "for(const n of ['Input','Select']){if(typeof require('./lib/'+n+'.cjs')[n]!=='function')throw Error(n);if(require('fs').statSync('lib/'+n+'.mjs').size>=require('fs').statSync('lib/index.mjs').size)throw Error('Bundle size '+n)}"
+      - run: node tests/select-markup.cjs
+      - run: node tests/select-behavior.cjs

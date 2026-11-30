@@ -92,7 +92,16 @@ export interface iSelect {
     fieldError?: boolean,
     options: Array<string | { value: string; label: string }>
     defaultValue?: string
+    /** Controlled value. When set, the consumer owns the selection and updates it from onValueChange. */
+    value?: string
     isRequired?: boolean
+    isDisabled?: boolean
+    /** Text shown while nothing is selected. */
+    placeholder?: string
+    /** Overrides the generated id of the visible field, e.g. to pair it with an external label. */
+    id?: string
+    /** Accessible name when no visible label is rendered. */
+    ariaLabel?: string
     onValueChange?: (value: string) => void
 }
 
@@ -128,6 +137,10 @@ export interface iSelectOptions {
     hasError: boolean,
     optionsRef: any,
     options: string[]
+    /** Listbox id referenced by the combobox through aria-controls. */
+    id?: string
+    /** Label of the option currently held by the field, exposed through aria-selected. */
+    selectedLabel?: string
 }
 
 export interface iImg {

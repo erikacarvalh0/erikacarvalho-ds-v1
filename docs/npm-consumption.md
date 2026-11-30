@@ -27,3 +27,26 @@ For Next.js Pages Router import global CSS in pages/_app; for App Router use the
 - Verify the published tarball and install in each consumer separately.
 
 First publication may require a manual authenticated bootstrap if trusted publishing cannot be configured for an unpublished package. Never commit npm tokens.
+
+## Select in native forms
+
+`Select` behaves like a native `<select>` inside a plain `<form>`:
+
+```tsx
+<Select
+  name="categoryId"
+  label="Categoria"
+  options={[{ value: '', label: 'Sem categoria' }, ...categories.map(c => ({ value: c.id, label: c.name }))]}
+  defaultValue=""          // uncontrolled; restored on form.reset()
+  // value={categoryId}    // or controlled, together with onValueChange
+  onValueChange={setCategoryId}
+  isRequired               // blocks native submission until an option is chosen
+  isDisabled={saving}
+  placeholder="Escolha uma categoria"
+/>
+```
+
+- With `{ value, label }` options the form submits `value` through a hidden input; with string options it submits the text.
+- Labels must be unique: the typed text is matched to an option by its label.
+- `onValueChange` fires only when the selected value changes (typing text that matches no option clears it to `''`), and never for updates made through `value`.
+- Without a visible `label`, pass `ariaLabel` (or `id` plus an external `<label htmlFor>`).
