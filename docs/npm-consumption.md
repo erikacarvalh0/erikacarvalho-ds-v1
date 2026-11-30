@@ -16,6 +16,12 @@ export function Example() { return <Button text="Continue" action={() => {}} />;
 
 For Next.js Pages Router import global CSS in pages/_app; for App Router use the root layout. Components using browser APIs need client boundaries and may need SSR disabled. React 18.3 and React 19 are supported by the peer range; CI covers React 18.3.1 and 19.1.0. Use client boundaries for interactive components. Button and Card also expose standalone subpaths. The Button action prop is required.
 
+## Styles
+
+`styles.css` is the complete stylesheet: global rules (reset, fonts, custom properties, keyframes) followed by every component's styles. Components **do not inject CSS at runtime**, so import `styles.css` once (root layout or `_app`). Loading it as a static stylesheet means server-rendered HTML is styled on first paint (no flash of unstyled content) and component JS stays small. `tokens.css` only carries the color/font custom properties.
+
+Component Sass only receives `src/style/abstracts.scss` (variables, mixins, functions — no CSS output), so global rules are emitted once.
+
 ## Release checklist
 
 - Confirm strict types, architecture, package, ESM, CSS and isolated consumer CI.

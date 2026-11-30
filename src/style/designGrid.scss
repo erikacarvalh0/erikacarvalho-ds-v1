@@ -1,15 +1,5 @@
 $defaultGridSize: 8px;
 
-
-body {
-    --gridSizeDefault: #{$defaultGridSize};
-    --gridSizeSmall: calc(#{$defaultGridSize} / 2);
-
-    @for $size from 1 through 10 {
-        --gridSize#{$size}x: calc(#{$defaultGridSize} * #{$size});
-    }
-}
-
 @function increaseGridSize($size: 1) {
     @return calc($defaultGridSize * $size);
 }

@@ -1,0 +1,5 @@
+// Sass-only helpers (variables, mixins, functions). Emits no CSS, so it is
+// safe to prepend to every component stylesheet without duplicating rules.
+@import "./vars.scss";
+@import "./mixins.scss";
+@import "./designGrid.scss";

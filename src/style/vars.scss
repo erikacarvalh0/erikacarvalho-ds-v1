@@ -27,29 +27,7 @@ $cta: $pink;
 $ctaLight: $pinkLight;
 
 
-body {
-    --pink: #{$pink};
-    --pinkLight: #{$pinkLight};
-
-    --acqua: #{$acqua};
-    --acquaLight: #{$acquaLight};
-    --acquaDark: #{$acquaDark};
-
-    --grey: #{$grey};
-    --greyLight: #{$greyLight};
-
-    --grey3: #{$grey3};
-    --grey4: #{$grey4};
-    --grey6: #{$grey6};
-
-    --alert: #{$alert};
-}
 
 // FONTS
 $fontPrimary: 'Nunito', sans-serif;
 $fontSecondary: 'Josefin Sans', sans-serif;
-
-body {
-    --fontPrimary: #{$fontPrimary};
-    --fontSecondary: #{$fontSecondary};
-}
