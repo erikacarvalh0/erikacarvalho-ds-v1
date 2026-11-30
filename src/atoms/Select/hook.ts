@@ -1,12 +1,12 @@
 import * as React from "react"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 // Runtime peers are React 18/19; legacy build declarations still target React 17.
 const { useId } = React as typeof React & { useId: () => string }
 
 
 
-export const useSelect = (fieldError: boolean, options: string[], initialLabel = '', onSelection?: (label: string) => void, isRequired = false) => {
+export const useSelect = (fieldError: boolean, options: string[], initialLabel = '', onSelection?: (label: string) => void, isRequired = false, isDisabled = false) => {
     const [ showOptions, setShowOptions ] = useState(false)
     const [ value, setValue ] = useState(initialLabel)
     const [ selectedOption, setSelectedOption ] = useState(-1)
@@ -15,6 +15,23 @@ export const useSelect = (fieldError: boolean, options: string[], initialLabel =
     const [ filteredOptions, setFilteredOptions ] = useState(options)
 
     const randId = useId()
+    const optionsKey = options.join('\u0000')
+
+    // Options may arrive or change after mount (e.g. data loaded by the consumer).
+    useEffect(() => {
+        setFilteredOptions(options)
+        setSelectedOption(-1)
+    }, [optionsKey])
+
+    useEffect(() => {
+        setHasError(fieldError)
+    }, [fieldError])
+
+    const replaceValue = (label: string) => {
+        setValue(label)
+        setFilteredOptions(options)
+        setSelectedOption(-1)
+    }
 
     const changeValue = (e: any) => {
         const currentValue = e.target.value
@@ -85,7 +102,7 @@ export const useSelect = (fieldError: boolean, options: string[], initialLabel =
     }
 
     const handleClickOption = (e: any) => {
-        const selectedOption = e.target.innerText
+        const selectedOption = e.currentTarget?.textContent ?? e.target.innerText
         handleOptionSelection(selectedOption)
     }
 
@@ -151,6 +168,9 @@ export const useSelect = (fieldError: boolean, options: string[], initialLabel =
     }
 
     const handleShowOptions = () => { 
+        if (isDisabled) return
+        // A "required" blur error must not hide the options the user needs to fix it.
+        if (!value.trim()) setHasError(fieldError)
         setShowOptions(true)
     }
 
@@ -168,6 +188,7 @@ export const useSelect = (fieldError: boolean, options: string[], initialLabel =
         handleClickClose,
         handleKeyUp,
         handleMouseContainer,
-        handleShowOptions
+        handleShowOptions,
+        replaceValue
     }
 }
