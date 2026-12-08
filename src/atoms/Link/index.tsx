@@ -9,19 +9,19 @@ export const Link =({href, target, text, theme = "default", children, routerCont
         title: text
     }
 
-    const LinkChildren = () => (<>
-        {!children && text}
-        {children}
-    </>)
+    // Rendered inline, not as a nested component: a component declared here would be a new
+    // type on every render, so React would remount the link content and a click that started
+    // on it (mousedown) would be lost when a parent re-renders before mouseup.
+    const linkChildren = children ?? text
 
     const isExternal = href.includes('http')
 
     return (
         routerContext && !isExternal
         ? <button type="button" onClick={() => routerContext(href)} aria-roledescription="link" {...linkProps} {...props}>
-            <LinkChildren />
+            {linkChildren}
         </button>
         : <a href={href} target={target} {...linkProps} {...props}>
-            <LinkChildren />
+            {linkChildren}
         </a>
 )}
