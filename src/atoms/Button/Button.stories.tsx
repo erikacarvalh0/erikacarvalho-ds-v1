@@ -3,8 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 import { fn } from 'storybook/test';
 
 import { Button } from '.';
-import { ArrowDown } from '../Icons';
-import Trash from '../Icons/Trash';
+import { ArrowDown, Trash } from '../Icons';
 
 const meta = {
     title: 'Atoms/Button',

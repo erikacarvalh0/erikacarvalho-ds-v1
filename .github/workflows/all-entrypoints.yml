@@ -11,3 +11,4 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: npm run prepack
       - run: node scripts/check-entrypoints.cjs
+      - run: node tests/icons-exports.cjs
