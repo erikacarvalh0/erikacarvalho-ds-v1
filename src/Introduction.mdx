@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# ECDS
+
+React components of `@erikacarvalho/react`, the design system used by EC Finance and the portfolio.
+
+- **Atoms**: fields, buttons, links, icons and other single-purpose components.
+- **Molecules**: components built from atoms (dialog, form, table…).
+- **Organisms**: page-level pieces (header, sidebar).
+
+Each component has a page with its props (**Docs**), live controls (**Controls**), the actions it fires (**Actions**)
+and an accessibility report (**Accessibility**).
+
+## Running
+
+```bash
+yarn storybook        # http://localhost:6006
+yarn build-storybook  # static build in storybook-static/
+```
+
+## Writing stories
+
+Stories sit next to their component as `<Component>.stories.tsx`. Cover each variant the consumers use (themes, states,
+optional slots) so a change can be checked against every one of them.
