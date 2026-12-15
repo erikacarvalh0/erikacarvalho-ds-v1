@@ -20,8 +20,6 @@ const config: StorybookConfig = {
     framework: { name: '@storybook/react-webpack5', options: {} },
     staticDirs: ['../public'],
     webpackFinal: async (webpackConfig) => {
-        // Resolve like webpack.config.js: `.tsx` first, so `atoms/Icons` is index.tsx, as in the package.
-        webpackConfig.resolve = { ...webpackConfig.resolve, extensions: ['.tsx', '.ts', '.jsx', '.js', '.mjs', '.json'] };
         webpackConfig.module?.rules?.push({
             test: /\.s[ac]ss$/i,
             use: ['style-loader', 'css-loader', { loader: 'sass-loader', options: { additionalData: withDefaults } }],
