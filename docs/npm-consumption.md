@@ -1,16 +1,16 @@
 # ECDS npm consumption
 
-The v1 repository is the source of truth. The package is @erikacarvalho/react; the existing federation remote remains https://ds.erikacarvalho.dev/remoteEntry.js.
+The v1 repository is the source of truth. The package is @erikacarvalho/design-system; the existing federation remote remains https://ds.erikacarvalho.dev/remoteEntry.js.
 
 ## Install after publication
 
 ```sh
-npm install @erikacarvalho/react react@18.3.1 react-dom@18.3.1
+npm install @erikacarvalho/design-system react@18.3.1 react-dom@18.3.1
 ```
 
 ```tsx
-import { Button } from '@erikacarvalho/react';
-import '@erikacarvalho/react/styles.css';
+import { Button } from '@erikacarvalho/design-system';
+import '@erikacarvalho/design-system/styles.css';
 export function Example() { return <Button text="Continue" action={() => {}} />; }
 ```
 

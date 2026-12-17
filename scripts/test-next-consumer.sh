@@ -8,11 +8,11 @@ npm init -y >/dev/null
 npm install next@15 react@18.3.1 react-dom@18.3.1 ./*.tgz
 mkdir pages
 cat > pages/index.js <<'EOF'
-import { Button } from '@erikacarvalho/react';
+import { Button } from '@erikacarvalho/design-system';
 export default function Home() { return <Button text="ECDS Next smoke" />; }
 EOF
 cat > pages/_app.js <<'EOF'
-import '@erikacarvalho/react/styles.css';
+import '@erikacarvalho/design-system/styles.css';
 export default function App({ Component, pageProps }) { return <Component {...pageProps} />; }
 EOF
 npx next build

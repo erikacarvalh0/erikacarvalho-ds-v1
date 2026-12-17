@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const React = require('react');
 const {renderToStaticMarkup} = require('react-dom/server');
-const ds = require('@erikacarvalho/react');
+const ds = require('@erikacarvalho/design-system');
 for(const [name,props,expected] of [
  ['Button',{text:'Matrix button',action:()=>{}},'Matrix button'],
  ['Card',{title:'Matrix card',subtitle:'Subtitle'},'Matrix card'],

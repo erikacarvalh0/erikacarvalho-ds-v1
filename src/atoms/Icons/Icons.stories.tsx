@@ -5,7 +5,7 @@ import * as Icons from '.';
 
 const meta = {
     title: 'Atoms/Icons',
-    parameters: { docs: { description: { component: 'Every icon exported from `@erikacarvalho/react/Icons`.' } } },
+    parameters: { docs: { description: { component: 'Every icon exported from `@erikacarvalho/design-system/Icons`.' } } },
 } satisfies Meta;
 
 export default meta;
