@@ -1,5 +1,5 @@
 {
-  "name": "@erikacarvalho/react",
+  "name": "@erikacarvalho/design-system",
   "version": "1.0.0",
   "scripts": {
     "svgr": "node node_modules/@svgr/cli/bin/svgr --typescript --memo --icon --title-prop -d src/atoms/icons public/images/icons",

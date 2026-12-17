@@ -14,7 +14,7 @@ dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; 
 const React = require('react');
 const { createRoot } = require('react-dom/client');
 const { act } = React;
-const { Header, Link } = require('@erikacarvalho/react');
+const { Header, Link } = require('@erikacarvalho/design-system');
 
 const h = React.createElement;
 

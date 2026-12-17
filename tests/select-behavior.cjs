@@ -13,7 +13,7 @@ dom.window.HTMLElement.prototype.scrollIntoView = () => {};
 const React = require('react');
 const { createRoot } = require('react-dom/client');
 const { act } = React;
-const { Select } = require('@erikacarvalho/react');
+const { Select } = require('@erikacarvalho/design-system');
 
 const h = React.createElement;
 const methods = [

@@ -1,4 +1,4 @@
-# @erikacarvalho/react
+# @erikacarvalho/design-system
 
 A React design system I build and maintain on my own: TypeScript components organized
 by atomic design, distributed as a Module Federation remote and packaged for npm,
@@ -47,12 +47,12 @@ ec-finance, consumes it in production.
 The npm package is being prepared for its first publication. Once published:
 
 ```sh
-npm install @erikacarvalho/react
+npm install @erikacarvalho/design-system
 ```
 
 ```tsx
-import { Button } from '@erikacarvalho/react';
-import '@erikacarvalho/react/styles.css';
+import { Button } from '@erikacarvalho/design-system';
+import '@erikacarvalho/design-system/styles.css';
 
 export function Example() {
   return <Button text="Continue" action={() => {}} />;

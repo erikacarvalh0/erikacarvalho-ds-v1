@@ -13,14 +13,14 @@ npx playwright install --with-deps chromium
 mkdir pages
 cat > pages/index.js <<'EOF'
 import { useState } from 'react';
-import { Button } from '@erikacarvalho/react';
+import { Button } from '@erikacarvalho/design-system';
 export default function Home() {
  const [count,setCount] = useState(0);
  return <><Button text="ECDS hydration smoke" action={()=>setCount(count+1)} /><p>Clicked: {count}</p></>;
 }
 EOF
 cat > pages/_app.js <<'EOF'
-import '@erikacarvalho/react/styles.css';
+import '@erikacarvalho/design-system/styles.css';
 export default function App({Component,pageProps}) {return <Component {...pageProps}/>;}
 EOF
 npx next build

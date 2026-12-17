@@ -11,7 +11,7 @@ node - <<'NODE'
 const assert = require('node:assert/strict');
 const React = require('react');
 const {renderToStaticMarkup} = require('react-dom/server');
-const lib = require('@erikacarvalho/react');
+const lib = require('@erikacarvalho/design-system');
 assert.ok(lib.Button);
 assert.ok(lib.ButtonModule.Button === lib.Button);
 assert.ok(renderToStaticMarkup(React.createElement(lib.Button, {children:'Smoke', text:'Smoke'})));
